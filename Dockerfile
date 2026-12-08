@@ -9,7 +9,7 @@
 # Default keeps the legacy (non-buildx) docker builder working;
 # buildx overrides BUILDPLATFORM/TARGETOS/TARGETARCH automatically.
 ARG BUILDPLATFORM=linux/amd64
-FROM --platform=$BUILDPLATFORM golang:1.27.3-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine AS builder
 WORKDIR /app
 
 # BuildKit will set these automatically when using buildx
@@ -29,7 +29,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH:-amd64} \
     go build -a -installsuffix cgo -ldflags "-s -w -X github.com/tailscale/tsidp/server.version=${VERSION}" -o tsidp-server .
 
 # Final stage
-FROM alpine:3.22
+FROM alpine:3.22.8
 RUN apk --no-cache add ca-certificates
 WORKDIR /app
 
